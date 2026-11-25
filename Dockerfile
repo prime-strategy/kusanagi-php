@@ -1,7 +1,7 @@
 #//----------------------------------------------------------------------------
 #// PHP8 FastCGI Server ( for KUSANAGI Runs on Docker )
 #//----------------------------------------------------------------------------
-ARG APP_VERSION=8.2.35
+ARG APP_VERSION=8.2.36
 ARG OS_VERSION=alpine3.24
 
 FROM --platform=$BUILDPLATFORM golang:1.26.11-${OS_VERSION} AS build-go
