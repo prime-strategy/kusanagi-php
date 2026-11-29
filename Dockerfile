@@ -23,7 +23,8 @@ ARG PECL_XMLRPC_VERSION=1.0.0RC3
 
 WORKDIR /tmp/pecl
 RUN set -eux \
-    && apk add --no-cache \
+    && apk update \
+    && apk add \
         $PHPIZE_DEPS \
         imagemagick-dev \
         libssh2-dev \
@@ -65,7 +66,8 @@ RUN set -eux \
 #//----------------------------------------------------------------------------
 FROM php:${APP_VERSION}-fpm-${OS_VERSION} AS build-core
 RUN set -eux \
-    && apk add --no-cache \
+    && apk update \
+    && apk add \
         $PHPIZE_DEPS \
         build-base \
         automake \
@@ -168,6 +170,7 @@ RUN cd /tmp \
     && apk update \
     && apk upgrade \
         busybox \
+        libxml2 \
         musl \
         musl-utils \
         openssl \
