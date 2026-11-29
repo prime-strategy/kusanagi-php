@@ -165,13 +165,14 @@ COPY --from=build-pecl /pecl/*.so /usr/local/lib/php/extensions/no-debug-non-zts
 
 # add user
 RUN cd /tmp \
-    && apk upgrade  --no-cache \
+    && apk update \
+    && apk upgrade \
         busybox \
         musl \
         musl-utils \
         openssl \
         zlib \
-    && apk add --no-cache --virtual .user shadow \
+    && apk add --virtual .user shadow \
     && groupadd -g 1001 www \
     && useradd -d /var/lib/www -s /bin/nologin -g www -M -u 1001 httpd \
     && groupadd -g 1000 kusanagi \
@@ -179,7 +180,7 @@ RUN cd /tmp \
     && chmod 755 /home/kusanagi \
     && apk del --purge .user \
 # runtime dependencies of php, the extensions and envsubst
-    && apk add --no-cache --virtual .gettext gettext \
+    && apk add --virtual .gettext gettext \
     && mv /usr/bin/envsubst /tmp/ \
     && runDeps="$( \
         scanelf --needed --nobanner --format '%n#p' /usr/local/bin/php \
@@ -190,20 +191,22 @@ RUN cd /tmp \
             | awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' \
     )" \
     && echo $runDeps \
-    && apk add --no-cache --virtual .php-rundeps $runDeps imagemagick libjpeg-turbo-utils \
+    && apk add --virtual .php-rundeps $runDeps imagemagick libjpeg-turbo-utils \
     && apk del .gettext \
     && mv /tmp/envsubst /usr/bin/envsubst \
     && docker-php-ext-enable sodium ssh2 yaml apcu msgpack imagick redis xmlrpc \
     && curl --retry 5 --retry-delay 5 --retry-all-errors -LO https://getcomposer.org/installer \
     && php installer --filename=composer --install-dir=/usr/local/bin \
     && rm installer \
+    && apk add pngquant optipng jpegoptim ssmtp \
     && apk del curl \
+    && apk cache clean \
+    && rm -rf /var/cache/apk/* \
     && rm -f /usr/local/etc/php/conf.d/docker-php-ext-apc.ini \
     && rm -f /usr/local/etc/php/conf.d/docker-php-ext-apcu.ini \
     && rm -f /usr/local/etc/php/conf.d/docker-php-ext-opcache.ini \
     && rm -f /usr/local/etc/php/conf.d/docker-fpm.ini \
     && rm -rf /tmp/pear /usr/include /usr/lib/pkgconfig /usr/lib/*a /usr/share/doc /usr/share/man \
-    && apk add --no-cache pngquant optipng jpegoptim ssmtp \
     && chown httpd /etc/ssmtp /etc/ssmtp/ssmtp.conf \
     && mkdir -p /etc/php.d/conf.d /etc/php-fpm.d \
     && cp /usr/local/etc/php/conf.d/* /etc/php.d/conf.d/ \
