@@ -1,7 +1,7 @@
 #//----------------------------------------------------------------------------
 #// PHP8 FastCGI Server ( for KUSANAGI Runs on Docker )
 #//----------------------------------------------------------------------------
-ARG APP_VERSION=8.5.12
+ARG APP_VERSION=8.5.13
 ARG OS_VERSION=alpine3.24
 
 FROM --platform=$BUILDPLATFORM golang:1.26.11-${OS_VERSION} AS build-go
@@ -175,6 +175,7 @@ COPY --from=build-pecl /pecl/*.so /usr/local/lib/php/extensions/no-debug-non-zts
 RUN cd /tmp \
     && apk upgrade  --no-cache \
         busybox \
+        libxml2 \
         musl \
         musl-utils \
         openssl \
