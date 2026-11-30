@@ -2,10 +2,10 @@
 PHP8.3 FastCGI Server ( for KUSANAGI Runs on Docker )
 
 ## Versions(tags)
-- php-8.3.36-r2
+- php-8.3.37-r0
 
 ## Image Content
-- php-8.3.36-fpm-alpine3.24
+- php-8.3.37-fpm-alpine3.24
 - acpu-5.1.28
 - imagick-3.8.1
 - msgpack-3.0.1
@@ -15,59 +15,59 @@ PHP8.3 FastCGI Server ( for KUSANAGI Runs on Docker )
 - yaml-2.3.0
 
 ## Image Content
-- php:8.3.36
-- bcmath:8.3.36
+- php:8.3.37
+- bcmath:8.3.37
 - bz2:1.0.6
-- calendar:8.3.36
-- ctype:8.3.36
+- calendar:8.3.37
+- ctype:8.3.37
 - curl:8.4.0
-- date:8.3.36
+- date:8.3.37
 - dom:2003.239
-- exif:8.3.36
+- exif:8.3.37
 - fileinfo:1.0.5
-- filter:8.3.36
-- ftp:8.3.36
+- filter:8.3.37
+- ftp:8.3.37
 - gd:2.1.0
-- gettext:8.3.36
+- gettext:8.3.37
 - gmp:6.2.0
-- hash:8.3.36
-- iconv:8.3.36
+- hash:8.3.37
+- iconv:8.3.37
 - imagick:3.4.4
 - imap:2007f
-- intl:8.3.36
+- intl:8.3.37
 - json:1.6.0
-- ldap:8.3.36
+- ldap:8.3.37
 - libxml:2.9.10
-- mbstring:8.3.36
+- mbstring:8.3.37
 - mysqli:5.0.12-dev
-- mysqlnd:8.3.36
+- mysqlnd:8.3.37
 - openssl:3.2.4
-- pcntl:8.3.36
+- pcntl:8.3.37
 - pcre2:10.42
-- PDO:8.3.36
+- PDO:8.3.37
 - pdo_mysql:5.0.12-dev
 - pdo_pgsql:11.3
 - pdo_sqlite:3.20.1
 - pgsql:11.3
 - Phar:2.0.2
-- posix:8.3.36
-- readline:8.3.36
-- Reflection:8.3.36
-- session:8.3.36
-- SimpleXML:8.3.36
-- soap:8.3.36
-- sockets:8.3.36
-- SPL:8.3.36
-- sqlite3:8.3.36
-- standard:8.3.36
-- sysvsem:8.3.36
-- sysvshm:8.3.36
-- tokenizer:8.3.36
-- xml:8.3.36
-- xmlreader:8.3.36
-- xmlwriter:8.3.36
+- posix:8.3.37
+- readline:8.3.37
+- Reflection:8.3.37
+- session:8.3.37
+- SimpleXML:8.3.37
+- soap:8.3.37
+- sockets:8.3.37
+- SPL:8.3.37
+- sqlite3:8.3.37
+- standard:8.3.37
+- sysvsem:8.3.37
+- sysvshm:8.3.37
+- tokenizer:8.3.37
+- xml:8.3.37
+- xmlreader:8.3.37
+- xmlwriter:8.3.37
 - xsl:1.1.33
 - zip:1.15.6
 - zlib:1.2.13
-- Zend OPcache:8.3.36
+- Zend OPcache:8.3.37
 
