@@ -2,10 +2,10 @@
 PHP8.4 FastCGI Server ( for KUSANAGI Runs on Docker )
 
 ## Versions(tags)
-- php-8.4.28-r1
+- php-8.4.28-r2
 
 ## Image Content
-- php-8.4.28-fpm-alpine3.24
+- php-8.4.28-fpm-alpine3.25
 - acpu-5.1.28
 - imagick-3.8.1
 - imap-1.0.3
