@@ -1,7 +1,7 @@
 #//----------------------------------------------------------------------------
 #// PHP8 FastCGI Server ( for KUSANAGI Runs on Docker )
 #//----------------------------------------------------------------------------
-ARG APP_VERSION=8.4.28
+ARG APP_VERSION=8.4.29
 ARG OS_VERSION=alpine3.25
 
 FROM --platform=$BUILDPLATFORM golang:1.26.12-${OS_VERSION} AS build-go
@@ -15,7 +15,7 @@ RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build /tmp/localport_check.go
 FROM php:${APP_VERSION}-fpm-${OS_VERSION} AS build-pecl
 ARG APCU_VERSION=5.1.28
 ARG PECL_YAML_VERSION=2.3.0
-ARG PECL_SSH2_VERSION=1.5.0
+ARG PECL_SSH2_VERSION=1.6.1
 ARG PECL_MSGPACK_VERSION=3.0.1
 ARG PECL_IMAGICK_VERSION=3.8.1
 ARG PECL_REDIS_VERSION=6.3.0
@@ -180,6 +180,7 @@ RUN cd /tmp \
         musl \
         musl-utils \
         openssl \
+        sqlite-libs \
         zlib \
     && apk add --no-cache --virtual .user shadow \
     && groupadd -g 1001 www \
