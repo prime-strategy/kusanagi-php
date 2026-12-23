@@ -174,6 +174,7 @@ RUN cd /tmp \
         musl \
         musl-utils \
         openssl \
+        sqlite-libs \
         zlib \
     && apk add --virtual .user shadow \
     && groupadd -g 1001 www \
